@@ -5,10 +5,12 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.math.BigInteger;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "planets")
@@ -17,34 +19,49 @@ import java.time.LocalDate;
 public class Planets {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
-    @Column(nullable = false, length = 200)
+    @Column(length = 200, name = "name", columnDefinition = "TEXT")
     private String name;
 
-    @Column(name = "nation_period", nullable = false)
-    private int nationPeriod;
+    @Column(name = "nation_period")
+    private Integer nationPeriod;
 
-    @Column(name = "orbital_period", nullable = false)
-    private int orbitralPeriod;
+    @Column(name = "orbital_period")
+    private Integer orbitralPeriod;
 
-    @Column(name = "diameter", nullable = false)
-    private int diameter;
+    @Column(name = "diameter")
+    private Integer diameter;
 
-    @Column(name = "cliamete", nullable = false)
+    @Column(name = "cliamete", columnDefinition = "TEXT")
     private String cliamete;
 
-    @Column(name = "gravity", nullable = false)
+    @Column(name = "gravity", columnDefinition = "TEXT")
+    private String gravity;
+
+    @Column(name = "terrain", columnDefinition = "TEXT")
     private String terrain;
 
-    @Column(name = "surface_water", nullable = false)
+    @Column(name = "surface_water", columnDefinition = "TEXT")
     private String surfaceWater;
 
-    @Column(name = "population", nullable = false)
-    private BigInteger population;
+    @Column(name = "population")
+    private Long population;
+
+    @CreationTimestamp
+    @Column(name = "created_date")
+    private LocalDateTime createdData;
 
     @UpdateTimestamp
-    @EqualsAndHashCode.Exclude
+    @Column(name = "updated_date")
+    private LocalDateTime updatedDate;
+
+    @Column(name = "url", columnDefinition = "TEXT")
+    private String url;
+
+    @OneToMany(mappedBy = "planets")
     @ToString.Exclude
-    private LocalDate createdData;
+    @EqualsAndHashCode.Exclude
+    private List<Characters> charactersSet = new ArrayList<>();
+
 }
