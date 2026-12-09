@@ -18,14 +18,14 @@ public class Films {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(length = 12)
-    private String espisode;
+    @Column(length = 12, name = "episode" )
+    private String episode;
 
-    @Column(length = 30)
+    @Column(length = 30, name = "title")
     private String title;
 
-    @ManyToMany(mappedBy = "film")
+    @ManyToMany(mappedBy = "films")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    private Set<Characters> charactersSet = new HashSet<>();
+    private Set<Characters> characters = new HashSet<>();
 }

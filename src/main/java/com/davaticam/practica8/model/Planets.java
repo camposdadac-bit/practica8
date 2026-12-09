@@ -33,8 +33,8 @@ public class Planets {
     @Column(name = "diameter")
     private Integer diameter;
 
-    @Column(name = "cliamete", columnDefinition = "TEXT")
-    private String cliamete;
+    @Column(name = "climate", columnDefinition = "TEXT")
+    private String climate;
 
     @Column(name = "gravity", columnDefinition = "TEXT")
     private String gravity;
@@ -49,11 +49,11 @@ public class Planets {
     private Long population;
 
     @CreationTimestamp
-    @Column(name = "created_date")
+    @Column(name = "created_date",insertable = false, updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime createdData;
 
     @UpdateTimestamp
-    @Column(name = "updated_date")
+    @Column(name = "updated_date", insertable = false, updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime updatedDate;
 
     @Column(name = "url", columnDefinition = "TEXT")
@@ -62,6 +62,6 @@ public class Planets {
     @OneToMany(mappedBy = "planets")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    private List<Characters> charactersSet = new ArrayList<>();
+    private List<Characters> characters = new ArrayList<>();
 
 }

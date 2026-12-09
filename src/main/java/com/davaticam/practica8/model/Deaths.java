@@ -14,7 +14,7 @@ public class Deaths {
     private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_charcater")
+    @JoinColumn(name = "id_character")
     private Characters character;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -23,5 +23,5 @@ public class Deaths {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_film")
-    private Films films;
+    private Films film;
 }

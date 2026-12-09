@@ -21,8 +21,8 @@ public class Affiliations {
     @Column
     private String affiliation;
 
-    @ManyToMany(mappedBy = "affiliations")
+    @ManyToMany(mappedBy = "affiliation")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    private Set<Characters> charactersSet = new HashSet<>();
+    private Set<Characters> characters = new HashSet<>();
 }

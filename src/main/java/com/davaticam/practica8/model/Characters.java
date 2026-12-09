@@ -47,14 +47,14 @@ public class Characters {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "planet_id", nullable = false)
-    private Planets planet;
+    private Planets planets;
 
     @CreationTimestamp
-    @Column(name = "created_date")
+    @Column(name = "created_date",insertable = false, updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime createdData;
 
     @UpdateTimestamp
-    @Column(name = "updated_date")
+    @Column(name = "updated_date", insertable = false, updatable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime updatedDate;
 
     @Column(name = "url", columnDefinition = "TEXT")
@@ -62,21 +62,31 @@ public class Characters {
 
     @ManyToMany
     @JoinTable(
-            name = "charcater_film",
+            name = "character_films",
             joinColumns = @JoinColumn(name = "id_character"),
             inverseJoinColumns = @JoinColumn(name = "id_film")
     )
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    private Set<Films> filmsSet = new HashSet<>();
+    private Set<Films> films = new HashSet<>();
 
     @ManyToMany
     @JoinTable(
-            name = "charcater_affiliations",
+            name = "character_affiliations",
             joinColumns = @JoinColumn(name = "id_character"),
             inverseJoinColumns = @JoinColumn(name = "id_affiliation")
     )
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    private Set<Affiliations> affiliationsSet = new HashSet<>();
+    private Set<Affiliations> affiliation = new HashSet<>();
+
+    @OneToMany(mappedBy = "character")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Set<Deaths> deathsAsVictim = new HashSet<>();
+
+    @OneToMany(mappedBy = "killer")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Set<Deaths> deathsAsKiller = new HashSet<>();
 }
